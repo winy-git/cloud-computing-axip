@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ shop_name }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+                          filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>{{ shop_name }}</h1>
+        <nav>
+            <a href="/">홈</a>
+            <a href="#products">상품목록</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="welcome">
+            <h2>AXIP 쇼핑몰에 오신 것을 환영합니다!</h2>
+            <p>다양한 상품을 합리적인 가격에 만나보세요.</p>
+        </section>
+
+        <section id="products">
+            <h2>상품 목록</h2>
+
+            <div class="product-container">
+                {% for product in products %}
+                <article class="product-card">
+                    <h3>{{ product.name }}</h3>
+
+                     <p>{{ product.description }}</p>
+
+                     <p class="price">
+                         {{ "{:,}".format(product.price) }} 원
+                     </p>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 AXIP 쇼핑몰</p>
+    </footer>
+</body>
+</html>
