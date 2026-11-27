@@ -4,7 +4,7 @@ import requests
 
 # GitHub 저장소 설정
 OWNER = "winy-git"
-REPO = "cloud_computing"
+REPO = "cloud-computing-axip"
 BRANCH = "main"
 
 API_BASE = (
