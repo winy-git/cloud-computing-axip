@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {{ product.name }} - {{ shop_name }}
+{% endblock %}
+
+{% block content %}
+
+<article class="product-detail">
+
+    <h2>{{ product.name }}</h2>
+
+    <p>상품 번호: {{ product.id }}</p>
+
+    <p class="price">
+        {{ "{:,}".format(product.price) }}원
+    </p>
+
+    <p>{{ product.description }}</p>
+
+    {% if product.stock > 0 %}
+
+        <p class="in-stock">
+            구매 가능
+        </p>
+
+        <p>남은 재고: {{ product.stock }}개</p>
+
+    {% else %}
+
+        <p class="out-of-stock">
+            현재 품절된 상품입니다.
+        </p>
+
+    {% endif %}
+
+    <a class="button"
+       href="{{ url_for('products') }}">
+        상품 목록으로 돌아가기
+    </a>
+
+</article>
+
+{% endblock %}

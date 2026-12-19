@@ -1,52 +1,58 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+{% extends "base.html" %}
 
-    <title>{{ shop_name }}</title>
+{% block title %}
+    {{ shop_name }} - 홈페이지
+{% endblock %}
 
-    <link rel="stylesheet"
-          href="{{ url_for('static',
-                          filename='css/style.css') }}">
-</head>
-<body>
-    <header>
-        <h1>{{ shop_name }}</h1>
-        <nav>
-            <a href="/">홈</a>
-            <a href="#products">상품목록</a>
-        </nav>
-    </header>
+{% block content %}
 
-    <main>
-        <section class="welcome">
-            <h2>AXIP 쇼핑몰에 오신 것을 환영합니다!</h2>
-            <p>다양한 상품을 합리적인 가격에 만나보세요.</p>
-        </section>
+<section class="hero">
+    <h2>{{ shop_name }}에 오신 것을 환영합니다.</h2>
 
-        <section id="products">
-            <h2>상품 목록</h2>
+    <p>Python과 Flask로 구축한 인터넷 쇼핑몰입니다.</p>
 
-            <div class="product-container">
-                {% for product in products %}
-                <article class="product-card">
-                    <h3>{{ product.name }}</h3>
+    <p>현재 등록된 상품: {{ product_count }}개</p>
 
-                     <p>{{ product.description }}</p>
+    <a class="button"
+       href="{{ url_for('products') }}">
+        전체 상품 보기
+    </a>
+</section>
 
-                     <p class="price">
-                         {{ "{:,}".format(product.price) }} 원
-                     </p>
-                </article>
-                {% endfor %}
-            </div>
-        </section>
-    </main>
+<h2>추천 상품</h2>
 
-    <footer>
-        <p>&copy; 2026 AXIP 쇼핑몰</p>
-    </footer>
-</body>
-</html>
+<div class="product-grid">
+
+    {% for product in products %}
+
+    <article class="product-card">
+
+        <h3>{{ product.name }}</h3>
+
+        <p class="price">
+            {{ "{:,}".format(product.price) }}원
+        </p>
+
+        {% if product.stock > 0 %}
+            <p class="in-stock">
+                재고: {{ product.stock }}개
+            </p>
+        {% else %}
+            <p class="out-of-stock">
+                품절
+            </p>
+        {% endif %}
+
+        <a class="button"
+           href="{{ url_for('product_detail',
+                            product_id=product.id) }}">
+            상세 보기
+        </a>
+
+    </article>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

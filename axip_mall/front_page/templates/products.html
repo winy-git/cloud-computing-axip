@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}
+    상품 목록 - {{ shop_name }}
+{% endblock %}
+
+{% block content %}
+
+<h2>전체 상품 목록</h2>
+
+<p>총 {{ products | length }}개의 상품이 있습니다.</p>
+
+<div class="product-grid">
+
+    {% for product in products %}
+
+    <article class="product-card">
+
+        <h3>{{ product.name }}</h3>
+
+        <p>상품 번호: {{ product.id }}</p>
+
+        <p class="price">
+            {{ "{:,}".format(product.price) }}원
+        </p>
+
+        {% if product.stock > 0 %}
+            <p class="in-stock">
+                재고: {{ product.stock }}개
+            </p>
+        {% else %}
+            <p class="out-of-stock">
+                품절
+            </p>
+        {% endif %}
+
+        <a class="button"
+           href="{{ url_for('product_detail',
+                            product_id=product.id) }}">
+            상세 보기
+        </a>
+
+    </article>
+
+    {% else %}
+
+        <p>등록된 상품이 없습니다.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

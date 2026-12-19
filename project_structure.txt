@@ -1,0 +1,22 @@
+C:/work/cloud-computing-axip/
+│
+├── .venv/
+├── .gitignore
+├── pyproject.toml
+├── uv.lock
+│
+└── axip_mall/
+    └── front_page/
+        │
+        ├── shop_main.py
+        │
+        ├── templates/
+        │   ├── base.html
+        │   ├── index.html
+        │   ├── products.html
+        │   ├── product_detail.html
+        │   └── 404.html
+        │
+        └── static/
+            └── css/
+                └── style.css

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}
+            {{ shop_name }}
+        {% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+                          filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>{{ shop_name }}</h1>
+
+        <nav>
+            <a href="{{ url_for('home') }}">
+                홈
+            </a>
+
+            <a href="{{ url_for('products') }}">
+                상품 목록
+            </a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <footer>
+        <p>Copyright &copy; AXIP Mall</p>
+    </footer>
+
+</body>
+
+</html>
