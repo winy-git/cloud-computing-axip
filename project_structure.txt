@@ -1,22 +1,21 @@
-C:/work/cloud-computing-axip/
+cloud-computing-axip/
 │
-├── .venv/
 ├── .gitignore
-├── pyproject.toml
-├── uv.lock
+├── README.md
 │
-└── axip_mall/
-    └── front_page/
-        │
-        ├── shop_main.py
-        │
-        ├── templates/
-        │   ├── base.html
-        │   ├── index.html
-        │   ├── products.html
-        │   ├── product_detail.html
-        │   └── 404.html
-        │
-        └── static/
-            └── css/
-                └── style.css
+├── axip_mall/
+│   └── front_page/
+│       ├── shop_main.py
+│       ├── pyproject.toml
+│       ├── uv.lock
+│       │
+│       ├── templates/
+│       │   └── index.html
+│       │
+│       └── static/
+│           └── css/
+│               └── style.css
+│
+└── deploy/
+    ├── cloud-init.yaml
+    └── setup_shop.sh

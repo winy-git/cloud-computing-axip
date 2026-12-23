@@ -17,3 +17,7 @@ __pycache__/
 
 # 테스트 다운로드 파일
 axip_mall/downloaded_files/
+
+# 추가 사항
+*.pem
+*.key
